@@ -4,6 +4,7 @@ from litellm import completion
 from dotenv import load_dotenv
 from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
 from presidio_anonymizer import AnonymizerEngine
+import joblib
 
 load_dotenv()
 
@@ -30,6 +31,9 @@ analyzer.registry.add_recognizer(password_rule)
 
 anonymizer = AnonymizerEngine()
 
+# Trained model for confidential text that has no fixed pattern
+confidential_model = joblib.load("classifier.joblib")
+
 
 class Message(BaseModel):
     text: str
@@ -37,16 +41,24 @@ class Message(BaseModel):
 
 @app.post("/chat")
 def chat(message: Message):
+    # Find and redact PII
     found = analyzer.analyze(text=message.text, language="en")
     redacted = anonymizer.anonymize(text=message.text, analyzer_results=found)
     cleaned_text = redacted.text
+
+    # Ask the trained model if the message looks confidential
+    is_confidential = str(confidential_model.predict([message.text])[0])
+
+    # Send only the cleaned version to Claude
     response = completion(
         model="anthropic/claude-haiku-5-5",
         messages=[{"role": "user", "content": cleaned_text}],
     )
     reply = response.choices[0].message.content
+
     return {
         "reply": reply,
         "sent_to_claude": cleaned_text,
+        "confidential": is_confidential,
         "found": [{"type": item.entity_type} for item in found],
     }

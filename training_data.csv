@@ -1,0 +1,25 @@
+text,label
+"Our unpublished results show the compound cut tumor growth by 40 percent",confidential
+"Here is the internal roadmap we have not announced yet",confidential
+"The patient in room 4 was diagnosed with early stage cancer",confidential
+"Attached are the raw experiment logs from our private study",confidential
+"This is the confidential merger agreement between the two companies",confidential
+"Our new model architecture uses a method we are keeping secret until publication",confidential
+"The salary band for this role has not been shared with the team",confidential
+"These are the private interview notes about the candidate",confidential
+"The server admin password rotation schedule is weekly do not share",confidential
+"The following is proprietary source code from our internal repo",confidential
+"Here are the unreleased quarterly earnings figures for the company",confidential
+"This dataset contains private customer records we cannot disclose",confidential
+"Can you explain how photosynthesis works",safe
+"Write me a poem about the ocean",safe
+"What is the capital of France",safe
+"Help me debug this python loop",safe
+"Summarize the plot of Romeo and Juliet",safe
+"What are some good study techniques for exams",safe
+"Translate good morning into Spanish",safe
+"Give me a recipe for chocolate chip cookies",safe
+"Explain the difference between TCP and UDP",safe
+"What time zone is New York in",safe
+"Recommend a good book about history",safe
+"How do I center a div in CSS",safe
