@@ -2,15 +2,33 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from litellm import completion
 from dotenv import load_dotenv
-from presidio_analyzer import AnalyzerEngine
+from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
 from presidio_anonymizer import AnonymizerEngine
 
-load_dotenv()  # reads secret key from the .env file
+load_dotenv()
 
 app = FastAPI()
 
-analyzer = AnalyzerEngine()      #finds personal data
-anonymizer = AnonymizerEngine()  # replaces it with placeholders
+# Detection rules for things Presidio doesn't catch by default
+student_id_rule = PatternRecognizer(
+    supported_entity="STUDENT_ID",
+    patterns=[Pattern(name="student_id", regex=r"\b\d{8}\b", score=0.95)],
+)
+api_key_rule = PatternRecognizer(
+    supported_entity="API_KEY",
+    patterns=[Pattern(name="api_key", regex=r"\bsk-[A-Za-z0-9\-]{10,}\b", score=0.9)],
+)
+password_rule = PatternRecognizer(
+    supported_entity="PASSWORD",
+    patterns=[Pattern(name="password", regex=r"(?i)password\s*(?:is|:|=)\s*\S+", score=0.8)],
+)
+
+analyzer = AnalyzerEngine()
+analyzer.registry.add_recognizer(student_id_rule)
+analyzer.registry.add_recognizer(api_key_rule)
+analyzer.registry.add_recognizer(password_rule)
+
+anonymizer = AnonymizerEngine()
 
 
 class Message(BaseModel):
@@ -19,21 +37,14 @@ class Message(BaseModel):
 
 @app.post("/chat")
 def chat(message: Message):
-    # Find any personal data in the message
     found = analyzer.analyze(text=message.text, language="en")
-
-    # Replace each piece with a placeholder
     redacted = anonymizer.anonymize(text=message.text, analyzer_results=found)
     cleaned_text = redacted.text
-
-    # Send only the cleaned version to Claude
     response = completion(
         model="anthropic/claude-haiku-5-5",
         messages=[{"role": "user", "content": cleaned_text}],
     )
     reply = response.choices[0].message.content
-
-    # Return the reply, plus what it caught
     return {
         "reply": reply,
         "sent_to_claude": cleaned_text,
