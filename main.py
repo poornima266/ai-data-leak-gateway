@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer
 from presidio_anonymizer import AnonymizerEngine
 import joblib
+import chromadb
+from chromadb.utils import embedding_functions
 
 load_dotenv()
 
@@ -31,8 +33,13 @@ analyzer.registry.add_recognizer(password_rule)
 
 anonymizer = AnonymizerEngine()
 
-# Trained model for confidential text that has no fixed pattern
+# trained model for confidential text that has no fixed pattern
 confidential_model = joblib.load("classifier.joblib")
+
+# Vector database of known sensitive documents
+chroma = chromadb.PersistentClient(path="vector_db")
+embed_fn = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
+sensitive_collection = chroma.get_collection("sensitive", embedding_function=embed_fn)
 
 
 class Message(BaseModel):
@@ -46,8 +53,13 @@ def chat(message: Message):
     redacted = anonymizer.anonymize(text=message.text, analyzer_results=found)
     cleaned_text = redacted.text
 
-    # Ask the trained model if the message looks confidential
+    # Ask the trained model if it looks confidential
     is_confidential = str(confidential_model.predict([message.text])[0])
+
+    # Check how close the message is to a known sensitive document
+    match = sensitive_collection.query(query_texts=[message.text], n_results=1)
+    distance = match["distances"][0][0]
+    similar_to_sensitive = distance < 0.6  # smaller distance = more similar
 
     # Send only the cleaned version to Claude
     response = completion(
@@ -60,5 +72,7 @@ def chat(message: Message):
         "reply": reply,
         "sent_to_claude": cleaned_text,
         "confidential": is_confidential,
+        "similar_to_sensitive": similar_to_sensitive,
+        "nearest_distance": round(distance, 3),
         "found": [{"type": item.entity_type} for item in found],
     }
