@@ -100,6 +100,8 @@ The image is built locally, pushed to Docker Hub, and pulled onto the server, so
 small instance never has to build it. The API key is passed in at runtime and is
 never baked into the image. 
 
+The full app (frontend and API) is live at http://3.17.224.12.
+
 ## Running it locally
 
 ```bash
@@ -125,8 +127,7 @@ python evaluate_gateway.py
 The hardest part was fitting a heavy machine-learning stack (spaCy,
 sentence-transformers, ChromaDB, and the libraries underneath them) onto a free-tier
 server with only 1 GB of memory. My first attempts would have run out of memory on
-load. I solved it by switching to the smaller language model and adding swap space,
-which is a realistic constraint and a good lesson in deploying ML on limited hardware.
+load. I solved it by switching to the smaller language model and adding swap space.
 
 A smaller but important challenge was design discipline: the detection logic was
 originally written twice, once for live chat and once for file scanning. Before
