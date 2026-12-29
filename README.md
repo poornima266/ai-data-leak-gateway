@@ -100,6 +100,8 @@ The image is built locally, pushed to Docker Hub, and pulled onto the server, so
 small instance never has to build it. The API key is passed in at runtime and is
 never baked into the image. 
 
+The full app (frontend and API) is live at http://3.17.224.12.
+
 ## Running it locally
 
 ```bash
