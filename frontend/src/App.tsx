@@ -32,7 +32,7 @@ function Chat() {
     setLoading(true);
     setResult(null);
     try {
-      const response = await fetch("http://127.0.0.1:8000/chat", {
+      const response = await fetch("/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: input }),
@@ -84,7 +84,7 @@ function ScanFile() {
     try {
       const formData = new FormData();
       formData.append("file", file);
-      const response = await fetch("http://127.0.0.1:8000/scan-file", {
+      const response = await fetch("/scan-file", {
         method: "POST",
         body: formData, // NO Content-Type header — the browser sets it automatically for file uploads
       });
@@ -147,7 +147,7 @@ function Dashboard() {
   const [stats, setStats] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/stats")
+    fetch("/stats")
       .then((r) => r.json())
       .then((d) => setStats(d.by_action || {}))
       .catch(() => setStats({}));

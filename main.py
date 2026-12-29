@@ -8,6 +8,10 @@ from dotenv import load_dotenv
 import sqlite3
 from datetime import datetime
 from guard import decide, restore
+from fastapi import Request, HTTPException, Depends
+from fastapi.staticfiles import StaticFiles
+from collections import defaultdict
+import time
 
 load_dotenv()
 
@@ -38,9 +42,21 @@ def log_event(action, types_caught):
     )
     db.commit()
 
+# per-IP rate limit so no one can spam the Claude API on key
+RATE_LIMIT = 10     # max requests
+WINDOW = 60         # per this many seconds
+_recent = defaultdict(list)
+
+def rate_limit(request: Request):
+    ip = request.client.host
+    now = time.time()
+    _recent[ip] = [t for t in _recent[ip] if now - t < WINDOW]
+    if len(_recent[ip]) >= RATE_LIMIT:
+        raise HTTPException(status_code=429, detail="Too many requests. Please slow down.")
+    _recent[ip].append(now)
 
 @app.post("/chat")
-def chat(message: Message):
+def chat(message: Message, _rl: None = Depends(rate_limit)):
     result = decide(message.text)          # the gateway's verdict
     types_caught = result["types_caught"]
 
@@ -125,3 +141,5 @@ async def scan_file(file: UploadFile = File(...)):
         "types_found": sorted(all_types),
         "flagged": flagged,
     }
+
+app.mount("/", StaticFiles(directory="frontend/dist", html=True), name="frontend")
