@@ -1,0 +1,9 @@
+venv/
+frontend/
+__pycache__/
+*.pyc
+.env
+.git/
+logs.db
+vector_db/
+classifier.joblib

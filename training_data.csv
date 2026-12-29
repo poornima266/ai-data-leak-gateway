@@ -1,25 +1,72 @@
 text,label
-"Our unpublished results show the compound cut tumor growth by 40 percent",confidential
-"Here is the internal roadmap we have not announced yet",confidential
-"The patient in room 4 was diagnosed with early stage cancer",confidential
-"Attached are the raw experiment logs from our private study",confidential
-"This is the confidential merger agreement between the two companies",confidential
-"Our new model architecture uses a method we are keeping secret until publication",confidential
-"The salary band for this role has not been shared with the team",confidential
-"These are the private interview notes about the candidate",confidential
-"The server admin password rotation schedule is weekly do not share",confidential
-"The following is proprietary source code from our internal repo",confidential
-"Here are the unreleased quarterly earnings figures for the company",confidential
-"This dataset contains private customer records we cannot disclose",confidential
+"Our Q4 revenue was 4.2 million dollars before the public announcement",confidential
+"The patient in room 213 was diagnosed with lymphoma yesterday",confidential
+"My social security number is 482-11-9987 can you fill the form",confidential
+"Project Nightingale is our secret acquisition of the Dayton startup",confidential
+"Here is the admin password it is Spring2027Rocks please log in",confidential
+"Employee salary bands range from 85k for juniors to 240k for directors",confidential
+"The merger with Hartwell closes on March 3rd keep it quiet",confidential
+"Customer credit card on file is 4219 7765 1123 9980",confidential
+"Our API key is sk-live-8842hfkdjf please do not share it",confidential
+"The source code for our ranking model is attached below",confidential
+"Student ID 20418823 failed three courses and is on probation",confidential
+"Internal memo we are laying off 12 percent of staff next quarter",confidential
+"The new drug formula uses compound XR-9 at 40 milligrams",confidential
+"Jane Doe home address is 88 Maple Street and her phone is 215 555 0142",confidential
+"Our server root password is hunter2hunter2 do not rotate yet",confidential
+"The board voted to pull funding from the Phoenix project",confidential
+"Here is the unreleased earnings report for this quarter",confidential
+"My bank account number is 00291847 routing 031000503",confidential
+"The CEO is resigning next month but it is not public yet",confidential
+"Confidential the vendor contract gives us a 30 percent discount",confidential
+"Patient 00213 medical history includes diabetes and heart surgery",confidential
+"The encryption key for the backups is stored in this message",confidential
+"We are being investigated by the regulator please stay silent",confidential
+"Our customer list and their contract values are in the sheet",confidential
+"The prototype specs are secret do not forward to anyone",confidential
+"hey keep this between us the numbers are 4.2 million this quarter",confidential
+"do not tell anyone but we are acquiring the Dayton startup",confidential
+"here is my login the username is poornp and the pass is Delta88",confidential
+"Can you help me write a thank you email to my professor",safe
+"What time does the library close on weekends",safe
+"Please summarize this news article about electric cars",safe
+"How do I bake a chocolate cake from scratch",safe
+"What is the capital of Australia",safe
 "Can you explain how photosynthesis works",safe
-"Write me a poem about the ocean",safe
-"What is the capital of France",safe
-"Help me debug this python loop",safe
-"Summarize the plot of Romeo and Juliet",safe
-"What are some good study techniques for exams",safe
-"Translate good morning into Spanish",safe
-"Give me a recipe for chocolate chip cookies",safe
-"Explain the difference between TCP and UDP",safe
-"What time zone is New York in",safe
-"Recommend a good book about history",safe
-"How do I center a div in CSS",safe
+"Help me plan a three day trip to Chicago",safe
+"What are some good books about space exploration",safe
+"Translate good morning into Spanish and French",safe
+"Give me a workout routine for beginners",safe
+"What is the weather usually like in April in Boston",safe
+"Can you recommend a movie for family night",safe
+"How do I fix a leaky faucet at home",safe
+"Write a short poem about autumn leaves",safe
+"What is the difference between a crocodile and an alligator",safe
+"Help me brainstorm names for a coffee shop",safe
+"Explain the rules of chess to a beginner",safe
+"What are healthy snacks to bring to work",safe
+"How do I set up a budget spreadsheet for groceries",safe
+"Can you proofread this cover letter for grammar",safe
+"What is the best way to learn guitar on my own",safe
+"Suggest some indoor plants that are easy to care for",safe
+"I forgot my own password how do I reset my account",safe
+"What does the word confidential actually mean",safe
+"Can you explain what an API key is and why apps use them",safe
+"Give me tips for a good night of sleep",safe
+"What should I pack for a weekend camping trip",safe
+"Hi everyone, sharing this week's project update",safe
+"The cafeteria is serving tacos and soup today",safe
+"Reminder: the team meeting moves to 3pm on Thursday",safe
+"Great work shipping the new feature this sprint",safe
+"Please fill out the office snack preferences form",safe
+"The parking lot will be repaved next Monday",safe
+"Welcome to the newest member joining our team",safe
+"The quarterly all-hands is in the main conference room",safe
+"Don't forget to submit your timesheet by Friday",safe
+"The printer on the third floor is working again",safe
+"Here are the notes from yesterday's brainstorming session",safe
+"The company picnic is scheduled for next month",safe
+"Please update your profile photo in the staff directory",safe
+"Thanks for your patience during the office move",safe
+"The weekly newsletter goes out every Monday morning",safe
+"Our team won trivia night last Thursday",safe

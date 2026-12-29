@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-multipart
+litellm
+python-dotenv
+presidio-analyzer
+spacy
+joblib
+scikit-learn
+pandas
+chromadb
+sentence-transformers
+pypdf
+python-docx
